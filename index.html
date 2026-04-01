@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Лабиринт: Приключение</title>
+    <!-- Подключение внешних файлов CSS и JS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="game-container">
+        <!-- 1. Заголовок с названием игры -->
+        <header class="game-header">
+            <h1>🏆 Лабиринт сокровищ 🏆</h1>
+            <p class="subtitle">Собери все монеты и найди выход!</p>
+        </header>
+
+        <!-- 2. Холст (canvas) 600x600 для отрисовки лабиринта -->
+        <div class="canvas-wrapper">
+            <canvas id="mazeCanvas" width="600" height="600"></canvas>
+        </div>
+
+        <!-- 3. Панель информации: счётчик шагов, таймер, счёт монет -->
+        <div class="info-panel">
+            <div class="info-card">
+                <span class="info-icon">👣</span>
+                <div class="info-text">
+                    <span class="info-label">ШАГИ</span>
+                    <span id="stepCounter" class="info-value">0</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">⏱️</span>
+                <div class="info-text">
+                    <span class="info-label">ВРЕМЯ</span>
+                    <span id="timerDisplay" class="info-value">00:00</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <span class="info-icon">🪙</span>
+                <div class="info-text">
+                    <span class="info-label">МОНЕТЫ</span>
+                    <span id="coinCounter" class="info-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Кнопочки для выбора уровня сложности (лёгкий, средний, сложный) -->
+        <div class="difficulty-panel">
+            <button id="easyBtn" class="difficulty-btn easy" data-diff="easy">🌿 ЛЁГКИЙ</button>
+            <button id="mediumBtn" class="difficulty-btn medium" data-diff="medium">⚡ СРЕДНИЙ</button>
+            <button id="hardBtn" class="difficulty-btn hard" data-diff="hard">🔥 СЛОЖНЫЙ</button>
+        </div>
+
+        <!-- Дополнительная панель управления (рестарт и подсказка) -->
+        <div class="action-panel">
+            <button id="resetBtn" class="action-btn">🔄 Новая игра</button>
+        </div>
+
+        <!-- 5. Место для таблицы рекордов (пустой список) -->
+        <div class="records-section">
+            <h2>📜 ТАБЛИЦА РЕКОРДОВ</h2>
+            <div class="records-container">
+                <table id="recordsTable" class="records-table">
+                    <thead>
+                        <tr>
+                            <th>Сложность</th>
+                            <th>Шаги</th>
+                            <th>Время</th>
+                            <th>Монеты</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <!-- Пустой список рекордов — заполняется динамически через script.js -->
+                        <tr class="empty-row">
+                            <td colspan="5">✨ Пока нет рекордов. Пройдите лабиринт! ✨</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Небольшая инструкция (визуальный элемент, не мешает логике) -->
+        <div class="instructions">
+            <span>🎮 Управление: <strong>Стрелки (← ↑ → ↓)</strong> или <strong>WASD</strong></span>
+            <span>🏁 Цель: собрать все монеты и достичь <span class="exit-badge">ВЫХОДА</span></span>
+        </div>
+    </div>
+</body>
+</html>
